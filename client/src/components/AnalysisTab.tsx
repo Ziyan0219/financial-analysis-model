@@ -128,12 +128,12 @@ export default function AnalysisTab({ results, parameters }: AnalysisTabProps) {
             <table className="w-full text-sm">
               <thead>
                 <tr className="border-b border-border">
-                  <th className="text-left p-3 font-semibold">Year</th>
-                  <th className="text-right p-3 font-semibold">Revenue</th>
-                  <th className="text-right p-3 font-semibold">Net Profit</th>
-                  <th className="text-right p-3 font-semibold">Cash Flow</th>
+                  <th className="text-left p-3 font-semibold">年份</th>
+                  <th className="text-right p-3 font-semibold">收入</th>
+                  <th className="text-right p-3 font-semibold">净利润</th>
+                  <th className="text-right p-3 font-semibold">现金流</th>
                   <th className="text-right p-3 font-semibold">ROE</th>
-                  <th className="text-right p-3 font-semibold">Loan Balance</th>
+                  <th className="text-right p-3 font-semibold">贷款余额</th>
                 </tr>
               </thead>
               <tbody>

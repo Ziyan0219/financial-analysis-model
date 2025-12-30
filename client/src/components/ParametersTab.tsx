@@ -31,12 +31,12 @@ export default function ParametersTab({ parameters, setParameters }: ParametersT
       {/* Investment Structure */}
       <Card className="shadow-2xl border-border/50 bg-card/90 backdrop-blur-sm">
         <CardHeader>
-          <CardTitle className="text-2xl">Investment Structure</CardTitle>
-          <CardDescription>Configure total investment and equity ratio</CardDescription>
+          <CardTitle className="text-2xl">投资结构</CardTitle>
+          <CardDescription>配置总投资和股权比例</CardDescription>
         </CardHeader>
         <CardContent className="space-y-6">
           <div className="space-y-2">
-            <Label htmlFor="totalInvestment">Total Investment (万元)</Label>
+            <Label htmlFor="totalInvestment">总投资（万元）</Label>
             <Input
               id="totalInvestment"
               type="number"
@@ -58,13 +58,13 @@ export default function ParametersTab({ parameters, setParameters }: ParametersT
               className="py-4"
             />
             <div className="flex justify-between text-sm text-muted-foreground">
-              <span>Equity: {(parameters.totalInvestment * parameters.equityRatio).toFixed(2)} 万元</span>
-              <span>Loan: {(parameters.totalInvestment * (1 - parameters.equityRatio)).toFixed(2)} 万元</span>
+              <span>股权： {(parameters.totalInvestment * parameters.equityRatio).toFixed(2)} 万元</span>
+              <span>贷款： {(parameters.totalInvestment * (1 - parameters.equityRatio)).toFixed(2)} 万元</span>
             </div>
           </div>
 
           <div className="space-y-2">
-            <Label htmlFor="fixedAssets">Fixed Assets (万元)</Label>
+            <Label htmlFor="fixedAssets">固定资产（万元）</Label>
             <Input
               id="fixedAssets"
               type="number"
@@ -75,7 +75,7 @@ export default function ParametersTab({ parameters, setParameters }: ParametersT
           </div>
 
           <div className="space-y-2">
-            <Label htmlFor="depreciationYears">Depreciation Years</Label>
+            <Label htmlFor="depreciationYears">折旧年限</Label>
             <Input
               id="depreciationYears"
               type="number"
@@ -87,15 +87,15 @@ export default function ParametersTab({ parameters, setParameters }: ParametersT
         </CardContent>
       </Card>
 
-      {/* Financing Configuration */}
+      {/* 融资配置 */}
       <Card className="shadow-2xl border-border/50 bg-card/90 backdrop-blur-sm">
         <CardHeader>
-          <CardTitle className="text-2xl">Financing Configuration</CardTitle>
-          <CardDescription>Loan terms and interest rate</CardDescription>
+          <CardTitle className="text-2xl">融资配置</CardTitle>
+          <CardDescription>贷款期限和利率</CardDescription>
         </CardHeader>
         <CardContent className="space-y-6">
           <div className="space-y-2">
-            <Label htmlFor="loanInterestRate">Loan Interest Rate: {(parameters.loanInterestRate * 100).toFixed(1)}%</Label>
+            <Label htmlFor="loanInterestRate">贷款利率： {(parameters.loanInterestRate * 100).toFixed(1)}%</Label>
             <Slider
               id="loanInterestRate"
               min={0}
@@ -108,7 +108,7 @@ export default function ParametersTab({ parameters, setParameters }: ParametersT
           </div>
 
           <div className="space-y-2">
-            <Label htmlFor="loanTerm">Loan Term (years)</Label>
+            <Label htmlFor="loanTerm">贷款期限（年）</Label>
             <Input
               id="loanTerm"
               type="number"
@@ -120,17 +120,17 @@ export default function ParametersTab({ parameters, setParameters }: ParametersT
         </CardContent>
       </Card>
 
-      {/* Revenue Projections */}
+      {/* 收入预测 */}
       <Card className="shadow-2xl border-border/50 bg-card/90 backdrop-blur-sm lg:col-span-2">
         <CardHeader>
-          <CardTitle className="text-2xl">Revenue Projections</CardTitle>
-          <CardDescription>Annual revenue forecast (万元, including VAT)</CardDescription>
+          <CardTitle className="text-2xl">收入预测</CardTitle>
+          <CardDescription>年度收入预测（万元，含增值税）</CardDescription>
         </CardHeader>
         <CardContent>
           <div className="grid grid-cols-2 md:grid-cols-3 lg:grid-cols-6 gap-4">
             {parameters.annualRevenue.map((revenue, index) => (
               <div key={index} className="space-y-2">
-                <Label htmlFor={`revenue-${index}`}>Year {parameters.startYear + index}</Label>
+                <Label htmlFor={`revenue-${index}`}>{parameters.startYear + index}年</Label>
                 <Input
                   id={`revenue-${index}`}
                   type="number"
@@ -143,7 +143,7 @@ export default function ParametersTab({ parameters, setParameters }: ParametersT
           </div>
 
           <div className="mt-6 space-y-2">
-            <Label htmlFor="badDebtRate">Bad Debt Rate: {(parameters.badDebtRate * 100).toFixed(1)}%</Label>
+            <Label htmlFor="badDebtRate">坏账率： {(parameters.badDebtRate * 100).toFixed(1)}%</Label>
             <Slider
               id="badDebtRate"
               min={0}
@@ -157,15 +157,15 @@ export default function ParametersTab({ parameters, setParameters }: ParametersT
         </CardContent>
       </Card>
 
-      {/* Costs & Expenses */}
+      {/* 成本费用 */}
       <Card className="shadow-2xl border-border/50 bg-card/90 backdrop-blur-sm">
         <CardHeader>
-          <CardTitle className="text-2xl">Costs & Expenses</CardTitle>
-          <CardDescription>Annual operating costs (万元)</CardDescription>
+          <CardTitle className="text-2xl">成本费用</CardTitle>
+          <CardDescription>年度运营成本（万元）</CardDescription>
         </CardHeader>
         <CardContent className="space-y-6">
           <div className="space-y-2">
-            <Label htmlFor="personnelCost">Personnel Cost / Year</Label>
+            <Label htmlFor="personnelCost">人员成本/年</Label>
             <Input
               id="personnelCost"
               type="number"
@@ -176,7 +176,7 @@ export default function ParametersTab({ parameters, setParameters }: ParametersT
           </div>
 
           <div className="space-y-2">
-            <Label htmlFor="operatingCost">Operating Cost / Year</Label>
+            <Label htmlFor="operatingCost">运营成本/年</Label>
             <Input
               id="operatingCost"
               type="number"
@@ -187,7 +187,7 @@ export default function ParametersTab({ parameters, setParameters }: ParametersT
           </div>
 
           <div className="space-y-2">
-            <Label htmlFor="potentialExpenses">Potential Expenses / Year</Label>
+            <Label htmlFor="potentialExpenses">潜在费用/年</Label>
             <Input
               id="potentialExpenses"
               type="number"
@@ -199,15 +199,15 @@ export default function ParametersTab({ parameters, setParameters }: ParametersT
         </CardContent>
       </Card>
 
-      {/* Tax Configuration */}
+      {/* 税务配置 */}
       <Card className="shadow-2xl border-border/50 bg-card/90 backdrop-blur-sm">
         <CardHeader>
-          <CardTitle className="text-2xl">Tax Configuration</CardTitle>
+          <CardTitle className="text-2xl">税务配置</CardTitle>
           <CardDescription>Tax rates and deductible VAT</CardDescription>
         </CardHeader>
         <CardContent className="space-y-6">
           <div className="space-y-2">
-            <Label htmlFor="vatRate">VAT Rate: {(parameters.vatRate * 100).toFixed(0)}%</Label>
+            <Label htmlFor="vatRate">增值税率： {(parameters.vatRate * 100).toFixed(0)}%</Label>
             <Slider
               id="vatRate"
               min={0}
@@ -220,7 +220,7 @@ export default function ParametersTab({ parameters, setParameters }: ParametersT
           </div>
 
           <div className="space-y-2">
-            <Label htmlFor="incomeTaxRate">Income Tax Rate: {(parameters.incomeTaxRate * 100).toFixed(0)}%</Label>
+            <Label htmlFor="incomeTaxRate">所得税率： {(parameters.incomeTaxRate * 100).toFixed(0)}%</Label>
             <Slider
               id="incomeTaxRate"
               min={0}
@@ -246,7 +246,7 @@ export default function ParametersTab({ parameters, setParameters }: ParametersT
           </div>
 
           <div className="space-y-2">
-            <Label htmlFor="deductibleInputVAT">Deductible Input VAT (万元)</Label>
+            <Label htmlFor="deductibleInputVAT">可抵扣进项税（万元）</Label>
             <Input
               id="deductibleInputVAT"
               type="number"
@@ -261,12 +261,12 @@ export default function ParametersTab({ parameters, setParameters }: ParametersT
       {/* Breach Scenario */}
       <Card className="shadow-2xl border-border/50 bg-card/90 backdrop-blur-sm lg:col-span-2">
         <CardHeader>
-          <CardTitle className="text-2xl">Breach Scenario</CardTitle>
-          <CardDescription>Configure contract breach parameters</CardDescription>
+          <CardTitle className="text-2xl">违约场景</CardTitle>
+          <CardDescription>配置合同违约参数</CardDescription>
         </CardHeader>
         <CardContent className="space-y-6">
           <div className="flex items-center justify-between">
-            <Label htmlFor="breachEnabled">Enable Breach Analysis</Label>
+            <Label htmlFor="breachEnabled">启用违约分析</Label>
             <Switch
               id="breachEnabled"
               checked={parameters.breachEnabled}

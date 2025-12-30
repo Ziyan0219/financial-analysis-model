@@ -37,7 +37,7 @@ export default function ReportsTab({ results, parameters }: ReportsTabProps) {
 
   const handleExportCSV = () => {
     // Create CSV content
-    const headers = ['Year', 'Revenue (excl VAT)', '净利润', 'Cash Flow', 'ROE (%)', 'Financing Balance'];
+    const headers = ['年份', 'Revenue (excl VAT)', '净利润', 'Cash Flow', 'ROE (%)', 'Financing Balance'];
     const rows = results.annualData.map(d => [
       d.year,
       d.revenueWithoutVAT.toFixed(2),
@@ -96,7 +96,7 @@ export default function ReportsTab({ results, parameters }: ReportsTabProps) {
             <table className="w-full text-sm">
               <thead>
                 <tr className="border-b-2 border-border">
-                  <th className="text-left p-3 font-semibold">Item</th>
+                  <th className="text-left p-3 font-semibold">项目</th>
                   {results.annualData.map(d => (
                     <th key={d.year} className="text-right p-3 font-semibold">{d.year}</th>
                   ))}
@@ -180,7 +180,7 @@ export default function ReportsTab({ results, parameters }: ReportsTabProps) {
             <table className="w-full text-sm">
               <thead>
                 <tr className="border-b-2 border-border">
-                  <th className="text-left p-3 font-semibold">Item</th>
+                  <th className="text-left p-3 font-semibold">项目</th>
                   {results.annualData.map(d => (
                     <th key={d.year} className="text-right p-3 font-semibold">{d.year}</th>
                   ))}
