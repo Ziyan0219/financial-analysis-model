@@ -35,11 +35,11 @@ export default function BreachTab({ results, parameters, setParameters }: Breach
 
   // Breach profit/loss breakdown
   const breachBreakdownData = [
-    { name: 'Termination Fee', value: breach.terminationFee, color: 'hsl(var(--chart-5))' },
-    { name: 'Facility Compensation', value: breach.facilityCostCompensation, color: 'hsl(var(--chart-5))' },
-    { name: 'Accumulated Cash Flow', value: breach.accumulatedCashFlow, color: 'hsl(var(--chart-5))' },
-    { name: 'Loan Balance', value: -breach.loanBalance, color: 'hsl(var(--destructive))' },
-    { name: 'Equity Investment', value: -(parameters.totalInvestment * parameters.equityRatio), color: 'hsl(var(--destructive))' },
+    { name: '终止费', value: breach.terminationFee, color: 'hsl(var(--chart-5))' },
+    { name: '设施补偿', value: breach.facilityCostCompensation, color: 'hsl(var(--chart-5))' },
+    { name: '累计现金流', value: breach.accumulatedCashFlow, color: 'hsl(var(--chart-5))' },
+    { name: '贷款余额', value: -breach.loanBalance, color: 'hsl(var(--destructive))' },
+    { name: '股权投资', value: -(parameters.totalInvestment * parameters.equityRatio), color: 'hsl(var(--destructive))' },
   ];
 
   return (
@@ -203,8 +203,8 @@ export default function BreachTab({ results, parameters, setParameters }: Breach
               </div>
               <div className="text-sm text-muted-foreground mt-2">
                 {breach.netResult >= 0 
-                  ? 'Breach results in net profit' 
-                  : 'Breach results in net loss'}
+                  ? '违约产生净利润' 
+                  : '违约产生净亏损'}
               </div>
             </div>
           </div>

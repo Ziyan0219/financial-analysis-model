@@ -48,14 +48,14 @@ export default function Home() {
           <div className="flex items-center justify-between">
             <div>
               <h1 className="text-4xl font-bold text-primary tracking-tight">
-                Financial Projection System
+                财务测算系统
               </h1>
               <p className="text-muted-foreground mt-1">
-                Interactive analysis with real-time parameter adjustment
+                实时参数调整与交互式分析
               </p>
             </div>
             <div className="text-right">
-              <div className="text-sm text-muted-foreground">Project</div>
+              <div className="text-sm text-muted-foreground">项目</div>
               <div className="text-lg font-semibold text-foreground">{parameters.projectName}</div>
             </div>
           </div>
@@ -67,22 +67,22 @@ export default function Home() {
         <Tabs defaultValue="dashboard" className="space-y-6">
           <TabsList className="grid grid-cols-6 w-full bg-card/50 backdrop-blur-sm p-1 rounded-lg border border-border/50">
             <TabsTrigger value="parameters" className="data-[state=active]:bg-primary data-[state=active]:text-primary-foreground">
-              Parameters
+              参数设置
             </TabsTrigger>
             <TabsTrigger value="dashboard" className="data-[state=active]:bg-primary data-[state=active]:text-primary-foreground">
-              Dashboard
+              仪表盘
             </TabsTrigger>
             <TabsTrigger value="analysis" className="data-[state=active]:bg-primary data-[state=active]:text-primary-foreground">
-              Analysis
+              详细分析
             </TabsTrigger>
             <TabsTrigger value="breach" className="data-[state=active]:bg-primary data-[state=active]:text-primary-foreground">
-              Breach
+              违约分析
             </TabsTrigger>
             <TabsTrigger value="sensitivity" className="data-[state=active]:bg-primary data-[state=active]:text-primary-foreground">
-              Sensitivity
+              敏感性分析
             </TabsTrigger>
             <TabsTrigger value="reports" className="data-[state=active]:bg-primary data-[state=active]:text-primary-foreground">
-              Reports
+              财务报表
             </TabsTrigger>
           </TabsList>
 
@@ -115,7 +115,7 @@ export default function Home() {
       {/* Footer */}
       <footer className="border-t border-border/50 mt-16">
         <div className="container py-6 text-center text-sm text-muted-foreground">
-          Financial Projection System • Real-time Analysis • Breach Scenario Modeling
+          财务测算系统 • 实时分析 • 违约场景模拟
         </div>
       </footer>
     </div>

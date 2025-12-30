@@ -32,12 +32,12 @@ export default function ReportsTab({ results, parameters }: ReportsTabProps) {
     document.body.removeChild(a);
     URL.revokeObjectURL(url);
     
-    toast.success('Report exported successfully');
+    toast.success('报表导出成功');
   };
 
   const handleExportCSV = () => {
     // Create CSV content
-    const headers = ['Year', 'Revenue (excl VAT)', 'Net Profit', 'Cash Flow', 'ROE (%)', 'Financing Balance'];
+    const headers = ['Year', 'Revenue (excl VAT)', '净利润', 'Cash Flow', 'ROE (%)', 'Financing Balance'];
     const rows = results.annualData.map(d => [
       d.year,
       d.revenueWithoutVAT.toFixed(2),
@@ -62,7 +62,7 @@ export default function ReportsTab({ results, parameters }: ReportsTabProps) {
     document.body.removeChild(a);
     URL.revokeObjectURL(url);
     
-    toast.success('CSV exported successfully');
+    toast.success('CSV导出成功');
   };
 
   return (

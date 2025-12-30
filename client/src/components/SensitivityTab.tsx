@@ -72,7 +72,7 @@ export default function SensitivityTab({ parameters }: SensitivityTabProps) {
                 dataKey="label" 
                 stroke="hsl(var(--muted-foreground))"
                 style={{ fontSize: '12px' }}
-                label={{ value: 'Interest Rate', position: 'insideBottom', offset: -5 }}
+                label={{ value: '利率', position: 'insideBottom', offset: -5 }}
               />
               <YAxis 
                 stroke="hsl(var(--muted-foreground))"
@@ -88,7 +88,7 @@ export default function SensitivityTab({ parameters }: SensitivityTabProps) {
               />
               <Legend />
               <Bar dataKey="irr" fill="hsl(var(--chart-1))" name="IRR (%)" />
-              <Bar dataKey="roe" fill="hsl(var(--chart-2))" name="Avg ROE (%)" />
+              <Bar dataKey="roe" fill="hsl(var(--chart-2))" name="平均ROE (%)" />
             </BarChart>
           </ResponsiveContainer>
         </CardContent>
@@ -108,7 +108,7 @@ export default function SensitivityTab({ parameters }: SensitivityTabProps) {
                 dataKey="label" 
                 stroke="hsl(var(--muted-foreground))"
                 style={{ fontSize: '12px' }}
-                label={{ value: 'Revenue Scale', position: 'insideBottom', offset: -5 }}
+                label={{ value: '收入规模', position: 'insideBottom', offset: -5 }}
               />
               <YAxis 
                 stroke="hsl(var(--muted-foreground))"
@@ -124,7 +124,7 @@ export default function SensitivityTab({ parameters }: SensitivityTabProps) {
               />
               <Legend />
               <Bar dataKey="irr" fill="hsl(var(--chart-3))" name="IRR (%)" />
-              <Bar dataKey="roe" fill="hsl(var(--chart-4))" name="Avg ROE (%)" />
+              <Bar dataKey="roe" fill="hsl(var(--chart-4))" name="平均ROE (%)" />
             </BarChart>
           </ResponsiveContainer>
         </CardContent>
@@ -144,7 +144,7 @@ export default function SensitivityTab({ parameters }: SensitivityTabProps) {
                 dataKey="label" 
                 stroke="hsl(var(--muted-foreground))"
                 style={{ fontSize: '12px' }}
-                label={{ value: 'Equity Ratio', position: 'insideBottom', offset: -5 }}
+                label={{ value: '股权比例', position: 'insideBottom', offset: -5 }}
               />
               <YAxis 
                 stroke="hsl(var(--muted-foreground))"
@@ -160,7 +160,7 @@ export default function SensitivityTab({ parameters }: SensitivityTabProps) {
               />
               <Legend />
               <Bar dataKey="irr" fill="hsl(var(--chart-5))" name="IRR (%)" />
-              <Bar dataKey="roe" fill="hsl(var(--chart-1))" name="Avg ROE (%)" />
+              <Bar dataKey="roe" fill="hsl(var(--chart-1))" name="平均ROE (%)" />
             </BarChart>
           </ResponsiveContainer>
         </CardContent>

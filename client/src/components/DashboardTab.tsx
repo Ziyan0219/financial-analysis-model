@@ -1,6 +1,6 @@
 /**
  * Dashboard Tab Component
- * Design: Cinematic Financial Theater - spotlight on key metrics with dramatic charts
+ * Cinematic design with clear visibility on light background
  */
 
 import { Card, CardContent, CardDescription, CardHeader, CardTitle } from "@/components/ui/card";
@@ -27,9 +27,9 @@ export default function DashboardTab({ results, parameters }: DashboardTabProps)
     <div className="space-y-6">
       {/* Key Metrics Cards */}
       <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-6">
-        <Card className="shadow-2xl border-border/50 bg-gradient-to-br from-card/90 to-card/70 backdrop-blur-sm">
+        <Card className="shadow-lg border-border/50">
           <CardHeader className="flex flex-row items-center justify-between pb-2">
-            <CardTitle className="text-sm font-medium text-muted-foreground">Average ROE</CardTitle>
+            <CardTitle className="text-sm font-medium text-muted-foreground">平均ROE</CardTitle>
             <Percent className="h-4 w-4 text-primary" />
           </CardHeader>
           <CardContent>
@@ -37,12 +37,12 @@ export default function DashboardTab({ results, parameters }: DashboardTabProps)
               {(results.averageROE * 100).toFixed(2)}%
             </div>
             <p className="text-xs text-muted-foreground mt-1">
-              Return on Equity
+              净资产收益率
             </p>
           </CardContent>
         </Card>
 
-        <Card className="shadow-2xl border-border/50 bg-gradient-to-br from-card/90 to-card/70 backdrop-blur-sm">
+        <Card className="shadow-lg border-border/50">
           <CardHeader className="flex flex-row items-center justify-between pb-2">
             <CardTitle className="text-sm font-medium text-muted-foreground">IRR</CardTitle>
             <TrendingUp className="h-4 w-4 text-primary" />
@@ -52,12 +52,12 @@ export default function DashboardTab({ results, parameters }: DashboardTabProps)
               {(results.irr * 100).toFixed(2)}%
             </div>
             <p className="text-xs text-muted-foreground mt-1">
-              Internal Rate of Return
+              内部收益率
             </p>
           </CardContent>
         </Card>
 
-        <Card className="shadow-2xl border-border/50 bg-gradient-to-br from-card/90 to-card/70 backdrop-blur-sm">
+        <Card className="shadow-lg border-border/50">
           <CardHeader className="flex flex-row items-center justify-between pb-2">
             <CardTitle className="text-sm font-medium text-muted-foreground">NPV</CardTitle>
             <DollarSign className="h-4 w-4 text-primary" />
@@ -67,14 +67,14 @@ export default function DashboardTab({ results, parameters }: DashboardTabProps)
               {results.npv.toFixed(2)}
             </div>
             <p className="text-xs text-muted-foreground mt-1">
-              Net Present Value (万元)
+              净现值（万元）
             </p>
           </CardContent>
         </Card>
 
-        <Card className="shadow-2xl border-border/50 bg-gradient-to-br from-card/90 to-card/70 backdrop-blur-sm">
+        <Card className="shadow-lg border-border/50">
           <CardHeader className="flex flex-row items-center justify-between pb-2">
-            <CardTitle className="text-sm font-medium text-muted-foreground">Payback Period</CardTitle>
+            <CardTitle className="text-sm font-medium text-muted-foreground">回收期</CardTitle>
             <Calendar className="h-4 w-4 text-primary" />
           </CardHeader>
           <CardContent>
@@ -82,29 +82,29 @@ export default function DashboardTab({ results, parameters }: DashboardTabProps)
               {results.paybackPeriod.toFixed(1)}
             </div>
             <p className="text-xs text-muted-foreground mt-1">
-              Years to break even
+              年（回本时间）
             </p>
           </CardContent>
         </Card>
       </div>
 
       {/* Cash Flow & Profit Chart */}
-      <Card className="shadow-2xl border-border/50 bg-card/90 backdrop-blur-sm">
+      <Card className="shadow-lg border-border/50">
         <CardHeader>
-          <CardTitle className="text-2xl">Cash Flow & Net Profit Trend</CardTitle>
-          <CardDescription>Annual financial performance (万元)</CardDescription>
+          <CardTitle className="text-2xl">现金流与净利润趋势</CardTitle>
+          <CardDescription>年度财务表现（万元）</CardDescription>
         </CardHeader>
         <CardContent>
           <ResponsiveContainer width="100%" height={350}>
             <BarChart data={chartData}>
-              <CartesianGrid strokeDasharray="3 3" stroke="hsl(var(--border))" opacity={0.3} />
+              <CartesianGrid strokeDasharray="3 3" stroke="hsl(var(--border))" opacity={0.5} />
               <XAxis 
                 dataKey="year" 
-                stroke="hsl(var(--muted-foreground))"
+                stroke="hsl(var(--foreground))"
                 style={{ fontSize: '12px' }}
               />
               <YAxis 
-                stroke="hsl(var(--muted-foreground))"
+                stroke="hsl(var(--foreground))"
                 style={{ fontSize: '12px' }}
               />
               <Tooltip 
@@ -116,30 +116,30 @@ export default function DashboardTab({ results, parameters }: DashboardTabProps)
                 }}
               />
               <Legend />
-              <Bar dataKey="cashFlow" fill="hsl(var(--chart-1))" name="Cash Flow" />
-              <Bar dataKey="netProfit" fill="hsl(var(--chart-2))" name="Net Profit" />
+              <Bar dataKey="cashFlow" fill="hsl(var(--chart-1))" name="现金流" />
+              <Bar dataKey="netProfit" fill="hsl(var(--chart-2))" name="净利润" />
             </BarChart>
           </ResponsiveContainer>
         </CardContent>
       </Card>
 
       {/* Financing Balance Chart */}
-      <Card className="shadow-2xl border-border/50 bg-card/90 backdrop-blur-sm">
+      <Card className="shadow-lg border-border/50">
         <CardHeader>
-          <CardTitle className="text-2xl">Loan Balance Trend</CardTitle>
-          <CardDescription>Outstanding loan amount over time (万元)</CardDescription>
+          <CardTitle className="text-2xl">贷款余额变化</CardTitle>
+          <CardDescription>未偿还贷款金额（万元）</CardDescription>
         </CardHeader>
         <CardContent>
           <ResponsiveContainer width="100%" height={300}>
             <LineChart data={chartData}>
-              <CartesianGrid strokeDasharray="3 3" stroke="hsl(var(--border))" opacity={0.3} />
+              <CartesianGrid strokeDasharray="3 3" stroke="hsl(var(--border))" opacity={0.5} />
               <XAxis 
                 dataKey="year" 
-                stroke="hsl(var(--muted-foreground))"
+                stroke="hsl(var(--foreground))"
                 style={{ fontSize: '12px' }}
               />
               <YAxis 
-                stroke="hsl(var(--muted-foreground))"
+                stroke="hsl(var(--foreground))"
                 style={{ fontSize: '12px' }}
               />
               <Tooltip 
@@ -156,7 +156,7 @@ export default function DashboardTab({ results, parameters }: DashboardTabProps)
                 dataKey="financingBalance" 
                 stroke="hsl(var(--chart-3))" 
                 strokeWidth={3}
-                name="Financing Balance"
+                name="融资余额"
                 dot={{ fill: 'hsl(var(--chart-3))', r: 5 }}
               />
             </LineChart>
@@ -165,22 +165,22 @@ export default function DashboardTab({ results, parameters }: DashboardTabProps)
       </Card>
 
       {/* ROE Trend Chart */}
-      <Card className="shadow-2xl border-border/50 bg-card/90 backdrop-blur-sm">
+      <Card className="shadow-lg border-border/50">
         <CardHeader>
-          <CardTitle className="text-2xl">Return on Equity (ROE) Trend</CardTitle>
-          <CardDescription>Annual ROE with average benchmark (%)</CardDescription>
+          <CardTitle className="text-2xl">净资产收益率（ROE）趋势</CardTitle>
+          <CardDescription>年度ROE及平均基准线（%）</CardDescription>
         </CardHeader>
         <CardContent>
           <ResponsiveContainer width="100%" height={300}>
             <LineChart data={chartData}>
-              <CartesianGrid strokeDasharray="3 3" stroke="hsl(var(--border))" opacity={0.3} />
+              <CartesianGrid strokeDasharray="3 3" stroke="hsl(var(--border))" opacity={0.5} />
               <XAxis 
                 dataKey="year" 
-                stroke="hsl(var(--muted-foreground))"
+                stroke="hsl(var(--foreground))"
                 style={{ fontSize: '12px' }}
               />
               <YAxis 
-                stroke="hsl(var(--muted-foreground))"
+                stroke="hsl(var(--foreground))"
                 style={{ fontSize: '12px' }}
               />
               <Tooltip 
@@ -207,7 +207,7 @@ export default function DashboardTab({ results, parameters }: DashboardTabProps)
                 stroke="hsl(var(--destructive))" 
                 strokeWidth={2}
                 strokeDasharray="5 5"
-                name="Average ROE"
+                name="平均ROE"
                 dot={false}
               />
             </LineChart>

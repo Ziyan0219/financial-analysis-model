@@ -25,11 +25,11 @@ export default function AnalysisTab({ results, parameters }: AnalysisTabProps) {
   // Cost Breakdown for first year
   const firstYearCosts = results.annualData[0];
   const costBreakdownData = [
-    { name: 'Personnel', value: firstYearCosts.personnelCost },
-    { name: 'Operating', value: firstYearCosts.operatingCost },
-    { name: 'Depreciation', value: firstYearCosts.depreciation },
-    { name: 'Potential', value: firstYearCosts.potentialExpense },
-    { name: 'Interest', value: firstYearCosts.interest },
+    { name: '人员', value: firstYearCosts.personnelCost },
+    { name: '运营', value: firstYearCosts.operatingCost },
+    { name: '折旧', value: firstYearCosts.depreciation },
+    { name: '潜在', value: firstYearCosts.potentialExpense },
+    { name: '利息', value: firstYearCosts.interest },
   ].filter(item => item.value > 0);
 
   const COLORS = [
@@ -70,10 +70,10 @@ export default function AnalysisTab({ results, parameters }: AnalysisTabProps) {
                 }}
               />
               <Legend />
-              <Bar dataKey="revenue" fill="hsl(var(--chart-1))" name="Revenue (excl. VAT)" />
-              <Bar dataKey="vat" fill="hsl(var(--chart-2))" name="VAT Paid" />
-              <Bar dataKey="urbanTax" fill="hsl(var(--chart-3))" name="Urban Tax" />
-              <Bar dataKey="incomeTax" fill="hsl(var(--chart-4))" name="Income Tax" />
+              <Bar dataKey="revenue" fill="hsl(var(--chart-1))" name="收入（不含增值税）" />
+              <Bar dataKey="vat" fill="hsl(var(--chart-2))" name="已缴增值税" />
+              <Bar dataKey="urbanTax" fill="hsl(var(--chart-3))" name="城建税" />
+              <Bar dataKey="incomeTax" fill="hsl(var(--chart-4))" name="所得税" />
             </BarChart>
           </ResponsiveContainer>
         </CardContent>
