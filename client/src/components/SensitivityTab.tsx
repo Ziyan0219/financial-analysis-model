@@ -87,8 +87,8 @@ export default function SensitivityTab({ parameters }: SensitivityTabProps) {
                 }}
               />
               <Legend />
-              <Bar dataKey="irr" fill="hsl(var(--chart-1))" name="IRR (%)" />
-              <Bar dataKey="roe" fill="hsl(var(--chart-2))" name="平均ROE (%)" />
+              <Bar dataKey="irr" fill="#4169E1" name="IRR (%)" />
+              <Bar dataKey="roe" fill="#FF8C00" name="平均ROE (%)" />
             </BarChart>
           </ResponsiveContainer>
         </CardContent>
@@ -123,8 +123,8 @@ export default function SensitivityTab({ parameters }: SensitivityTabProps) {
                 }}
               />
               <Legend />
-              <Bar dataKey="irr" fill="hsl(var(--chart-3))" name="IRR (%)" />
-              <Bar dataKey="roe" fill="hsl(var(--chart-4))" name="平均ROE (%)" />
+              <Bar dataKey="irr" fill="#20B2AA" name="IRR (%)" />
+              <Bar dataKey="roe" fill="#9370DB" name="平均ROE (%)" />
             </BarChart>
           </ResponsiveContainer>
         </CardContent>
@@ -159,8 +159,8 @@ export default function SensitivityTab({ parameters }: SensitivityTabProps) {
                 }}
               />
               <Legend />
-              <Bar dataKey="irr" fill="hsl(var(--chart-5))" name="IRR (%)" />
-              <Bar dataKey="roe" fill="hsl(var(--chart-1))" name="平均ROE (%)" />
+              <Bar dataKey="irr" fill="#32CD32" name="IRR (%)" />
+              <Bar dataKey="roe" fill="#4169E1" name="平均ROE (%)" />
             </BarChart>
           </ResponsiveContainer>
         </CardContent>

@@ -33,11 +33,11 @@ export default function AnalysisTab({ results, parameters }: AnalysisTabProps) {
   ].filter(item => item.value > 0);
 
   const COLORS = [
-    'hsl(var(--chart-1))',
-    'hsl(var(--chart-2))',
-    'hsl(var(--chart-3))',
-    'hsl(var(--chart-4))',
-    'hsl(var(--chart-5))',
+    '#4169E1',
+    '#FF8C00',
+    '#20B2AA',
+    '#9370DB',
+    '#32CD32',
   ];
 
   return (
@@ -70,10 +70,10 @@ export default function AnalysisTab({ results, parameters }: AnalysisTabProps) {
                 }}
               />
               <Legend />
-              <Bar dataKey="revenue" fill="hsl(var(--chart-1))" name="收入（不含增值税）" />
-              <Bar dataKey="vat" fill="hsl(var(--chart-2))" name="已缴增值税" />
-              <Bar dataKey="urbanTax" fill="hsl(var(--chart-3))" name="城建税" />
-              <Bar dataKey="incomeTax" fill="hsl(var(--chart-4))" name="所得税" />
+              <Bar dataKey="revenue" fill="#4169E1" name="收入（不含增值税）" />
+              <Bar dataKey="vat" fill="#FF8C00" name="已缴增值税" />
+              <Bar dataKey="urbanTax" fill="#20B2AA" name="城建税" />
+              <Bar dataKey="incomeTax" fill="#9370DB" name="所得税" />
             </BarChart>
           </ResponsiveContainer>
         </CardContent>

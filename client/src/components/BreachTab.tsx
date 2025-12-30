@@ -35,11 +35,11 @@ export default function BreachTab({ results, parameters, setParameters }: Breach
 
   // Breach profit/loss breakdown
   const breachBreakdownData = [
-    { name: '终止费', value: breach.terminationFee, color: 'hsl(var(--chart-5))' },
-    { name: '设施补偿', value: breach.facilityCostCompensation, color: 'hsl(var(--chart-5))' },
-    { name: '累计现金流', value: breach.accumulatedCashFlow, color: 'hsl(var(--chart-5))' },
-    { name: '贷款余额', value: -breach.loanBalance, color: 'hsl(var(--destructive))' },
-    { name: '股权投资', value: -(parameters.totalInvestment * parameters.equityRatio), color: 'hsl(var(--destructive))' },
+    { name: '终止费', value: breach.terminationFee, color: '#32CD32' },
+    { name: '设施补偿', value: breach.facilityCostCompensation, color: '#32CD32' },
+    { name: '累计现金流', value: breach.accumulatedCashFlow, color: '#32CD32' },
+    { name: '贷款余额', value: -breach.loanBalance, color: '#DC143C' },
+    { name: '股权投资', value: -(parameters.totalInvestment * parameters.equityRatio), color: '#DC143C' },
   ];
 
   return (
@@ -134,7 +134,7 @@ export default function BreachTab({ results, parameters, setParameters }: Breach
                 }}
               />
               <ReferenceLine x={0} stroke="hsl(var(--border))" strokeWidth={2} />
-              <Bar dataKey="value" fill="hsl(var(--chart-1))">
+              <Bar dataKey="value" fill="#4169E1">
                 {breachBreakdownData.map((entry, index) => (
                   <Cell key={`cell-${index}`} fill={entry.color} />
                 ))}

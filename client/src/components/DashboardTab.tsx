@@ -116,8 +116,8 @@ export default function DashboardTab({ results, parameters }: DashboardTabProps)
                 }}
               />
               <Legend />
-              <Bar dataKey="cashFlow" fill="hsl(var(--chart-1))" name="现金流" />
-              <Bar dataKey="netProfit" fill="hsl(var(--chart-2))" name="净利润" />
+              <Bar dataKey="cashFlow" fill="#4169E1" name="现金流" />
+              <Bar dataKey="netProfit" fill="#FF8C00" name="净利润" />
             </BarChart>
           </ResponsiveContainer>
         </CardContent>
@@ -154,10 +154,10 @@ export default function DashboardTab({ results, parameters }: DashboardTabProps)
               <Line 
                 type="monotone" 
                 dataKey="financingBalance" 
-                stroke="hsl(var(--chart-3))" 
+                stroke="#20B2AA" 
                 strokeWidth={3}
                 name="融资余额"
-                dot={{ fill: 'hsl(var(--chart-3))', r: 5 }}
+                dot={{ fill: '#20B2AA', r: 5 }}
               />
             </LineChart>
           </ResponsiveContainer>
@@ -195,16 +195,16 @@ export default function DashboardTab({ results, parameters }: DashboardTabProps)
               <Line 
                 type="monotone" 
                 dataKey="roe" 
-                stroke="hsl(var(--chart-4))" 
+                stroke="#9370DB" 
                 strokeWidth={3}
                 name="ROE (%)"
-                dot={{ fill: 'hsl(var(--chart-4))', r: 5 }}
+                dot={{ fill: '#9370DB', r: 5 }}
               />
               {/* Average ROE line */}
               <Line 
                 type="monotone" 
                 dataKey={() => (results.averageROE * 100).toFixed(2)}
-                stroke="hsl(var(--destructive))" 
+                stroke="#DC143C" 
                 strokeWidth={2}
                 strokeDasharray="5 5"
                 name="平均ROE"
