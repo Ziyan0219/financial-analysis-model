@@ -1,171 +1,80 @@
-/**
- * Analysis Tab Component
- * Design: Cinematic Financial Theater - detailed breakdowns with layered depth
- */
-
 import { Card, CardContent, CardDescription, CardHeader, CardTitle } from "@/components/ui/card";
+import { ProjectParameters, calculateFinancialProjection } from "@/lib/financialCalculations";
 import { BarChart, Bar, PieChart, Pie, Cell, XAxis, YAxis, CartesianGrid, Tooltip, Legend, ResponsiveContainer } from 'recharts';
-import type { FinancialResults, ProjectParameters } from "@/lib/financialCalculations";
 
 interface AnalysisTabProps {
-  results: FinancialResults;
   parameters: ProjectParameters;
 }
 
-export default function AnalysisTab({ results, parameters }: AnalysisTabProps) {
-  // Revenue & Tax Structure
-  const revenueTaxData = results.annualData.map(d => ({
-    year: d.year,
-    revenue: parseFloat(d.revenueWithoutVAT.toFixed(2)),
-    vat: parseFloat(d.actualVATPaid.toFixed(2)),
-    urbanTax: parseFloat(d.urbanConstructionTax.toFixed(2)),
-    incomeTax: parseFloat(d.incomeTax.toFixed(2)),
+export default function AnalysisTab({ parameters }: AnalysisTabProps) {
+  const metrics = calculateFinancialProjection(parameters);
+  
+  const revenueData = metrics.annualData.map((data, index) => ({
+    年份: parameters.startYear + index,
+    收入: data.revenueWithoutVAT,
+    增值税: data.actualVATPaid,
+    城建税: data.urbanConstructionTax,
+    所得税: data.incomeTax,
   }));
 
-  // Cost Breakdown for first year
-  const firstYearCosts = results.annualData[0];
-  const costBreakdownData = [
-    { name: '人员', value: firstYearCosts.personnelCost },
-    { name: '运营', value: firstYearCosts.operatingCost },
-    { name: '折旧', value: firstYearCosts.depreciation },
-    { name: '潜在', value: firstYearCosts.potentialExpense },
-    { name: '利息', value: firstYearCosts.interest },
-  ].filter(item => item.value > 0);
-
-  const COLORS = [
-    '#4169E1',
-    '#FF8C00',
-    '#20B2AA',
-    '#9370DB',
-    '#32CD32',
+  const firstYearCosts = [
+    { name: '折旧', value: metrics.annualData[0].depreciation },
+    { name: '人员成本', value: parameters.personnelCostPerYear },
+    { name: '运营成本', value: parameters.operatingCostPerYear },
+    { name: '潜在费用', value: parameters.potentialExpenses },
   ];
+
+  const COLORS = ['rgb(59, 130, 246)', 'rgb(249, 115, 22)', 'rgb(14, 165, 233)', 'rgb(168, 85, 247)'];
 
   return (
     <div className="space-y-6">
-      {/* Revenue & Tax Structure */}
-      <Card className="shadow-2xl border-border/50 bg-card/90 backdrop-blur-sm">
+      <Card className="shadow-lg border-border/50 bg-white">
         <CardHeader>
-          <CardTitle className="text-2xl">Revenue & Tax Structure</CardTitle>
-          <CardDescription>Annual revenue and tax breakdown (万元)</CardDescription>
+          <CardTitle>收入与税务结构</CardTitle>
+          <CardDescription>年度收入与税务明细（万元）</CardDescription>
         </CardHeader>
         <CardContent>
           <ResponsiveContainer width="100%" height={400}>
-            <BarChart data={revenueTaxData}>
-              <CartesianGrid strokeDasharray="3 3" stroke="hsl(var(--border))" opacity={0.3} />
-              <XAxis 
-                dataKey="year" 
-                stroke="hsl(var(--muted-foreground))"
-                style={{ fontSize: '12px' }}
-              />
-              <YAxis 
-                stroke="hsl(var(--muted-foreground))"
-                style={{ fontSize: '12px' }}
-              />
-              <Tooltip 
-                contentStyle={{ 
-                  backgroundColor: 'hsl(var(--popover))',
-                  border: '1px solid hsl(var(--border))',
-                  borderRadius: '8px',
-                  color: 'hsl(var(--popover-foreground))'
-                }}
-              />
+            <BarChart data={revenueData}>
+              <CartesianGrid strokeDasharray="3 3" />
+              <XAxis dataKey="年份" />
+              <YAxis />
+              <Tooltip />
               <Legend />
-              <Bar dataKey="revenue" fill="#4169E1" name="收入（不含增值税）" />
-              <Bar dataKey="vat" fill="#FF8C00" name="已缴增值税" />
-              <Bar dataKey="urbanTax" fill="#20B2AA" name="城建税" />
-              <Bar dataKey="incomeTax" fill="#9370DB" name="所得税" />
+              <Bar dataKey="收入" fill="rgb(59, 130, 246)" name="收入（不含增值税）" />
+              <Bar dataKey="增值税" fill="rgb(249, 115, 22)" name="已缴增值税" />
+              <Bar dataKey="城建税" fill="rgb(14, 165, 233)" name="城建税" />
+              <Bar dataKey="所得税" fill="rgb(168, 85, 247)" name="所得税" />
             </BarChart>
           </ResponsiveContainer>
         </CardContent>
       </Card>
 
-      {/* Cost Breakdown */}
-      {costBreakdownData.length > 0 && (
-        <Card className="shadow-2xl border-border/50 bg-card/90 backdrop-blur-sm">
-          <CardHeader>
-            <CardTitle className="text-2xl">Cost Breakdown</CardTitle>
-            <CardDescription>First year cost structure (万元)</CardDescription>
-          </CardHeader>
-          <CardContent>
-            <ResponsiveContainer width="100%" height={350}>
-              <PieChart>
-                <Pie
-                  data={costBreakdownData}
-                  cx="50%"
-                  cy="50%"
-                  labelLine={false}
-                  label={({ name, percent }) => `${name}: ${(percent * 100).toFixed(1)}%`}
-                  outerRadius={120}
-                  fill="#8884d8"
-                  dataKey="value"
-                >
-                  {costBreakdownData.map((entry, index) => (
-                    <Cell key={`cell-${index}`} fill={COLORS[index % COLORS.length]} />
-                  ))}
-                </Pie>
-                <Tooltip 
-                  contentStyle={{ 
-                    backgroundColor: 'hsl(var(--popover))',
-                    border: '1px solid hsl(var(--border))',
-                    borderRadius: '8px',
-                    color: 'hsl(var(--popover-foreground))'
-                  }}
-                />
-              </PieChart>
-            </ResponsiveContainer>
-          </CardContent>
-        </Card>
-      )}
-
-      {/* Detailed Annual Table */}
-      <Card className="shadow-2xl border-border/50 bg-card/90 backdrop-blur-sm">
+      <Card className="shadow-lg border-border/50 bg-white">
         <CardHeader>
-          <CardTitle className="text-2xl">Detailed Annual Financials</CardTitle>
-          <CardDescription>Complete breakdown by year (万元)</CardDescription>
+          <CardTitle>成本构成</CardTitle>
+          <CardDescription>首年成本结构（万元）</CardDescription>
         </CardHeader>
         <CardContent>
-          <div className="overflow-x-auto">
-            <table className="w-full text-sm">
-              <thead>
-                <tr className="border-b border-border">
-                  <th className="text-left p-3 font-semibold">年份</th>
-                  <th className="text-right p-3 font-semibold">收入</th>
-                  <th className="text-right p-3 font-semibold">净利润</th>
-                  <th className="text-right p-3 font-semibold">现金流</th>
-                  <th className="text-right p-3 font-semibold">ROE</th>
-                  <th className="text-right p-3 font-semibold">贷款余额</th>
-                </tr>
-              </thead>
-              <tbody>
-                {results.annualData.map((data, index) => (
-                  <tr key={index} className="border-b border-border/50 hover:bg-muted/30 transition-colors">
-                    <td className="p-3 font-medium">{data.year}</td>
-                    <td className="text-right p-3">{data.revenueWithoutVAT.toFixed(2)}</td>
-                    <td className="text-right p-3 text-primary">{data.netProfit.toFixed(2)}</td>
-                    <td className="text-right p-3 text-chart-1">{data.cashFlow.toFixed(2)}</td>
-                    <td className="text-right p-3">{(data.roe * 100).toFixed(2)}%</td>
-                    <td className="text-right p-3">{data.financingBalance.toFixed(2)}</td>
-                  </tr>
+          <ResponsiveContainer width="100%" height={400}>
+            <PieChart>
+              <Pie
+                data={firstYearCosts}
+                cx="50%"
+                cy="50%"
+                labelLine={false}
+                label={({ name, percent }) => `${name}: ${(percent * 100).toFixed(1)}%`}
+                outerRadius={120}
+                fill="#8884d8"
+                dataKey="value"
+              >
+                {firstYearCosts.map((entry, index) => (
+                  <Cell key={`cell-${index}`} fill={COLORS[index % COLORS.length]} />
                 ))}
-              </tbody>
-              <tfoot>
-                <tr className="border-t-2 border-border font-semibold">
-                  <td className="p-3">Average</td>
-                  <td className="text-right p-3">
-                    {(results.annualData.reduce((sum, d) => sum + d.revenueWithoutVAT, 0) / results.annualData.length).toFixed(2)}
-                  </td>
-                  <td className="text-right p-3 text-primary">
-                    {(results.annualData.reduce((sum, d) => sum + d.netProfit, 0) / results.annualData.length).toFixed(2)}
-                  </td>
-                  <td className="text-right p-3 text-chart-1">
-                    {(results.annualData.reduce((sum, d) => sum + d.cashFlow, 0) / results.annualData.length).toFixed(2)}
-                  </td>
-                  <td className="text-right p-3">{(results.averageROE * 100).toFixed(2)}%</td>
-                  <td className="text-right p-3">-</td>
-                </tr>
-              </tfoot>
-            </table>
-          </div>
+              </Pie>
+              <Tooltip />
+            </PieChart>
+          </ResponsiveContainer>
         </CardContent>
       </Card>
     </div>

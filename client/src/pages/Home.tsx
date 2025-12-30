@@ -1,123 +1,116 @@
-/**
- * Financial Projection System - Main Page
- * Design: Cinematic Financial Theater
- * Deep charcoal with golden highlights, dramatic depth and layering
- */
-
-import { useState, useEffect } from "react";
 import { Tabs, TabsContent, TabsList, TabsTrigger } from "@/components/ui/tabs";
-import { calculateFinancialProjection, getDefaultParameters, type ProjectParameters, type FinancialResults } from "@/lib/financialCalculations";
+import { useState, useEffect } from "react";
 import ParametersTab from "@/components/ParametersTab";
 import DashboardTab from "@/components/DashboardTab";
 import AnalysisTab from "@/components/AnalysisTab";
 import BreachTab from "@/components/BreachTab";
 import SensitivityTab from "@/components/SensitivityTab";
 import ReportsTab from "@/components/ReportsTab";
+import { ProjectParameters } from "@/lib/financialCalculations";
+
+const defaultParameters: ProjectParameters = {
+  projectName: "智慧照明项目",
+  startYear: 2024,
+  projectDuration: 6,
+  totalInvestment: 1900,
+  equityRatio: 0.4,
+  fixedAssets: 1095.6,
+  depreciationYears: 6,
+  loanInterestRate: 0.04,
+  loanTerm: 4,
+  annualRevenue: [877, 618.68, 618.68, 618.68, 618.68, 443.8],
+  badDebtRate: 0,
+  personnelCostPerYear: 0,
+  operatingCostPerYear: 0,
+  potentialExpenses: 50,
+  vatRate: 0.06,
+  incomeTaxRate: 0.25,
+  urbanConstructionTaxRate: 0.12,
+  deductibleInputVAT: 126.042477876106,
+  breachEnabled: false,
+  breachMonth: 48,
+  terminationFeeRate: 0.3,
+};
 
 export default function Home() {
-  const [parameters, setParameters] = useState<ProjectParameters>(getDefaultParameters());
-  const [results, setResults] = useState<FinancialResults | null>(null);
+  const [parameters, setParameters] = useState<ProjectParameters>(() => {
+    const saved = localStorage.getItem('financialParameters');
+    return saved ? JSON.parse(saved) : defaultParameters;
+  });
 
-  // Recalculate when parameters change
   useEffect(() => {
-    const newResults = calculateFinancialProjection(parameters);
-    setResults(newResults);
-    
-    // Save to localStorage
-    localStorage.setItem('financialProjectionParams', JSON.stringify(parameters));
+    localStorage.setItem('financialParameters', JSON.stringify(parameters));
   }, [parameters]);
 
-  // Load from localStorage on mount
-  useEffect(() => {
-    const saved = localStorage.getItem('financialProjectionParams');
-    if (saved) {
-      try {
-        const parsed = JSON.parse(saved);
-        setParameters(parsed);
-      } catch (e) {
-        console.error('Failed to load saved parameters', e);
-      }
-    }
-  }, []);
-
   return (
-    <div className="min-h-screen bg-background">
-      {/* Header with cinematic vignette effect */}
-      <header className="border-b border-border/50 backdrop-blur-sm sticky top-0 z-50 bg-background/80">
+    <div className="min-h-screen bg-gradient-to-br from-slate-50 via-blue-50 to-slate-100">
+      {/* 页头 */}
+      <header className="border-b bg-white/80 backdrop-blur-sm sticky top-0 z-50 shadow-sm">
         <div className="container py-6">
           <div className="flex items-center justify-between">
             <div>
-              <h1 className="text-4xl font-bold text-primary tracking-tight">
+              <h1 className="text-4xl font-bold bg-gradient-to-r from-blue-600 to-blue-800 bg-clip-text text-transparent">
                 财务测算系统
               </h1>
-              <p className="text-muted-foreground mt-1">
-                实时参数调整与交互式分析
-              </p>
+              <p className="text-muted-foreground mt-1">实时参数调整与交互式分析</p>
             </div>
             <div className="text-right">
               <div className="text-sm text-muted-foreground">项目</div>
-              <div className="text-lg font-semibold text-foreground">{parameters.projectName}</div>
+              <div className="text-lg font-semibold">{parameters.projectName}</div>
             </div>
           </div>
         </div>
       </header>
 
-      {/* Main content with layered panels */}
+      {/* 主内容 */}
       <main className="container py-8">
         <Tabs defaultValue="dashboard" className="space-y-6">
-          <TabsList className="grid grid-cols-6 w-full bg-card/50 backdrop-blur-sm p-1 rounded-lg border border-border/50">
-            <TabsTrigger value="parameters" className="data-[state=active]:bg-primary data-[state=active]:text-primary-foreground">
+          <TabsList className="grid w-full grid-cols-6 h-auto p-1 bg-white/80 backdrop-blur-sm shadow-md">
+            <TabsTrigger value="parameters" className="data-[state=active]:bg-blue-600 data-[state=active]:text-white py-3">
               参数设置
             </TabsTrigger>
-            <TabsTrigger value="dashboard" className="data-[state=active]:bg-primary data-[state=active]:text-primary-foreground">
+            <TabsTrigger value="dashboard" className="data-[state=active]:bg-blue-600 data-[state=active]:text-white py-3">
               仪表盘
             </TabsTrigger>
-            <TabsTrigger value="analysis" className="data-[state=active]:bg-primary data-[state=active]:text-primary-foreground">
+            <TabsTrigger value="analysis" className="data-[state=active]:bg-blue-600 data-[state=active]:text-white py-3">
               详细分析
             </TabsTrigger>
-            <TabsTrigger value="breach" className="data-[state=active]:bg-primary data-[state=active]:text-primary-foreground">
+            <TabsTrigger value="breach" className="data-[state=active]:bg-blue-600 data-[state=active]:text-white py-3">
               违约分析
             </TabsTrigger>
-            <TabsTrigger value="sensitivity" className="data-[state=active]:bg-primary data-[state=active]:text-primary-foreground">
+            <TabsTrigger value="sensitivity" className="data-[state=active]:bg-blue-600 data-[state=active]:text-white py-3">
               敏感性分析
             </TabsTrigger>
-            <TabsTrigger value="reports" className="data-[state=active]:bg-primary data-[state=active]:text-primary-foreground">
+            <TabsTrigger value="reports" className="data-[state=active]:bg-blue-600 data-[state=active]:text-white py-3">
               财务报表
             </TabsTrigger>
           </TabsList>
 
-          <TabsContent value="parameters" className="space-y-6">
+          <TabsContent value="parameters" className="mt-6">
             <ParametersTab parameters={parameters} setParameters={setParameters} />
           </TabsContent>
 
-          <TabsContent value="dashboard" className="space-y-6">
-            {results && <DashboardTab results={results} parameters={parameters} />}
+          <TabsContent value="dashboard" className="mt-6">
+            <DashboardTab parameters={parameters} />
           </TabsContent>
 
-          <TabsContent value="analysis" className="space-y-6">
-            {results && <AnalysisTab results={results} parameters={parameters} />}
+          <TabsContent value="analysis" className="mt-6">
+            <AnalysisTab parameters={parameters} />
           </TabsContent>
 
-          <TabsContent value="breach" className="space-y-6">
-            {results && <BreachTab results={results} parameters={parameters} setParameters={setParameters} />}
+          <TabsContent value="breach" className="mt-6">
+            <BreachTab parameters={parameters} setParameters={setParameters} />
           </TabsContent>
 
-          <TabsContent value="sensitivity" className="space-y-6">
-            {results && <SensitivityTab parameters={parameters} />}
+          <TabsContent value="sensitivity" className="mt-6">
+            <SensitivityTab parameters={parameters} />
           </TabsContent>
 
-          <TabsContent value="reports" className="space-y-6">
-            {results && <ReportsTab results={results} parameters={parameters} />}
+          <TabsContent value="reports" className="mt-6">
+            <ReportsTab parameters={parameters} />
           </TabsContent>
         </Tabs>
       </main>
-
-      {/* Footer */}
-      <footer className="border-t border-border/50 mt-16">
-        <div className="container py-6 text-center text-sm text-muted-foreground">
-          财务测算系统 • 实时分析 • 违约场景模拟
-        </div>
-      </footer>
     </div>
   );
 }
